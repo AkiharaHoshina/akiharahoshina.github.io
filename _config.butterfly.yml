@@ -56,7 +56,7 @@ social:
 favicon: /img/favicon.ico
 
 avatar:
-  img: /img/butterfly-icon.png
+  img: /images/avatar.jpg
   effect: false
 
 # Disable all banner images
@@ -143,9 +143,9 @@ post_meta:
 # The top_img settings of home page
 # default: top img - full screen, site info - middle
 # The position of site info, eg: 300px/300em/300rem/10%
-index_site_info_top:
+index_site_info_top: 30%
 # The height of top_img, eg: 300px/300em/300rem
-index_top_img_height:
+index_top_img_height: 25vh
 
 # The subtitle on homepage
 subtitle:
@@ -284,7 +284,7 @@ aside:
     category: true
   card_author:
     enable: true
-    description: 记录、思考与分享
+    description: Traveling,Writing and Feeling
     button:
       enable: true
       icon: fab fa-github

@@ -1,0 +1,40 @@
+media:
+  input: source/images
+  output: /images
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: source/_posts
+    filename:
+      template: "{primary}.md"
+      field: false
+    view:
+      fields: [title, date, categories, tags]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 日期
+        type: date
+      - name: description
+        label: 摘要
+        type: text
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: categories
+        label: 分类
+        type: string
+        list: true
+      - name: cover
+        label: 封面图
+        type: image
+      - name: body
+        label: 正文
+        type: rich-text

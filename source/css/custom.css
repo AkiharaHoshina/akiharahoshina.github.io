@@ -32,9 +32,9 @@
 #page-header.full_page #site-info::before {
   content: "";
   display: block;
-  height: clamp(44px, 8.5vh, 84px);
+  height: clamp(66px, 12.75vh, 126px);
   aspect-ratio: 971 / 393;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   background: url("/images/jiangnan-logo.png") center / contain no-repeat;
 }
 
@@ -47,7 +47,11 @@
 #page-header.full_page #site-title {
   margin: 0;
   font-size: 2.35em;
-  line-height: 1.25;
+  line-height: 1.35;
+  /* 解除主题的 -webkit-box + overflow:hidden 裁切，否则 y 等下伸笔画会被切掉 */
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
 }
 
 /* 横幅变矮后不再需要底部的下滑箭头，避免与标题重叠 */
@@ -72,8 +76,12 @@
 }
 
 @media (max-width: 768px) {
+  #page-header.full_page #site-info {
+    top: 54%;
+  }
+
   #page-header.full_page #site-info::before {
-    height: clamp(38px, 7vh, 60px);
+    height: clamp(50px, 9vh, 78px);
     margin-bottom: 6px;
   }
 

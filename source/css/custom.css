@@ -1,0 +1,83 @@
+/* ============================================================
+   首页横幅自定义样式
+   - 浅色背景（原来的蓝色底会让黑色/红色 logo 难以辨认）
+   - 协会 logo 居中，站点标题紧贴其下，整体垂直居中
+   ============================================================ */
+
+#page-header.full_page {
+  background-color: #f5f7fb !important;
+  background-image:
+    radial-gradient(1200px 400px at 15% 0%, rgba(144, 174, 255, 0.28), transparent 65%),
+    radial-gradient(1000px 380px at 85% 100%, rgba(179, 0, 0, 0.10), transparent 60%),
+    linear-gradient(180deg, #fbfcfe 0%, #f1f4fa 100%) !important;
+  background-attachment: scroll !important;
+}
+
+/* 去掉主题默认盖在横幅上的深色遮罩 */
+#page-header.full_page::before {
+  display: none !important;
+}
+
+/* logo + 标题 作为一组垂直居中 */
+#page-header.full_page #site-info {
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+}
+
+#page-header.full_page #site-info::before {
+  content: "";
+  display: block;
+  height: clamp(44px, 8.5vh, 84px);
+  aspect-ratio: 971 / 393;
+  margin-bottom: 8px;
+  background: url("/images/jiangnan-logo.png") center / contain no-repeat;
+}
+
+#page-header.full_page #site-title,
+#page-header.full_page #site-subtitle {
+  color: #1f2937;
+  text-shadow: none;
+}
+
+#page-header.full_page #site-title {
+  margin: 0;
+  font-size: 2.35em;
+  line-height: 1.25;
+}
+
+/* 横幅变矮后不再需要底部的下滑箭头，避免与标题重叠 */
+#page-header.full_page #scroll-down {
+  display: none !important;
+}
+
+/* 浅色横幅上的顶部导航改为深色文字 */
+#page-header.full_page #nav a,
+#page-header.full_page #nav span.site-page,
+#page-header.full_page #nav .site-name,
+#page-header.full_page #nav #blog-info,
+#page-header.full_page #nav #toggle-menu {
+  color: #1f2937;
+  text-shadow: none;
+}
+
+#page-header.full_page #nav a:hover,
+#page-header.full_page #nav span.site-page:hover,
+#page-header.full_page #nav #toggle-menu:hover {
+  color: #2563eb;
+}
+
+@media (max-width: 768px) {
+  #page-header.full_page #site-info::before {
+    height: clamp(38px, 7vh, 60px);
+    margin-bottom: 6px;
+  }
+
+  #page-header.full_page #site-title {
+    font-size: 1.65em;
+  }
+}

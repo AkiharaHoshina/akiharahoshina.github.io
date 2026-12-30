@@ -50,6 +50,7 @@ description: 文章摘要
 | 关于页 | `source/about/index.md` |
 | 文章 | `source/_posts/` |
 | 图片 | `source/images/` |
+| 首页横幅（logo、背景、标题排版） | `source/css/custom.css` |
 | 可视化编辑器字段 | `.pages.yml` |
 
 > 如果仓库名不是 `<用户名>.github.io`（即站点部署在 `https://<用户名>.github.io/<仓库名>/`），需要把 `_config.yml` 里的 `root` 改成 `/<仓库名>/`。
@@ -71,7 +72,8 @@ description: 文章摘要
 ├── pnpm-workspace.yaml            # pnpm 构建脚本白名单
 ├── source/
 │   ├── _posts/                    # 文章（Markdown）
-│   ├── images/                    # 图片资源
+│   ├── images/                    # 图片资源（头像、logo）
+│   ├── css/custom.css             # 首页横幅自定义样式
 │   ├── about/                     # 关于页
 │   ├── tags/                      # 标签页
 │   └── categories/                # 分类页

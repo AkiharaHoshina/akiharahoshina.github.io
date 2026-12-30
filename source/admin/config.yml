@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: AkiharaHoshina/akiharahoshina.github.io
+  branch: main
+  # 个人使用：用 GitHub 个人访问令牌（fine-grained PAT）登录，无需额外服务器
+  auth_methods: [token]
+
+locale: zh-CN
+site_url: https://akiharahoshina.github.io
+
+# 上传的图片放到 source/images/，正文中以 /images/文件名 引用
+media_folder: source/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    description: 保存到 `source/_posts/`，提交后由 GitHub Actions 自动构建并发布
+    folder: source/_posts
+    preview_path: "/{{year}}/{{month}}/{{day}}/{{slug}}/"
+    preview_path_date_field: date
+    fields:
+      - { name: title, label: 标题, widget: string, required: true }
+      - name: date
+        label: 日期
+        widget: datetime
+        required: true
+        default: "{{now}}"
+        input_timezone: Asia/Shanghai
+      - { name: description, label: 摘要, widget: text, required: false }
+      - { name: tags, label: 标签, widget: list, required: false, default: [] }
+      - { name: categories, label: 分类, widget: list, required: false, default: [] }
+      - { name: cover, label: 封面图, widget: image, required: false }
+      - { name: body, label: 正文, widget: richtext }

@@ -14,16 +14,18 @@ pnpm build      # 生成静态站点到 public/
 
 ## 写文章
 
-### 方式一：Pages CMS 可视化编辑（推荐）
+### 方式一：Sveltia CMS 可视化编辑（推荐）
 
-1. 打开 <https://app.pagescms.org> 并用 GitHub 登录
-2. 按提示安装 GitHub App 并选择本仓库
-3. 左侧「文章」集合里新建 / 编辑文章，保存时会自动 commit 到仓库
-4. GitHub Actions 收到提交后自动重新构建并发布
+编辑器地址：<https://akiharahoshina.github.io/admin/>（免费开源，自带左右分栏实时预览）
 
-内容结构定义在根目录的 `.pages.yml` 中：标题、日期、摘要、标签、分类、封面图、正文（富文本 / Markdown 双模式）。
+1. 在 GitHub 生成一个 fine-grained personal access token：仅授权本仓库，权限勾 `Contents: Read and write`
+2. 打开上面的 `/admin/` 地址，用该 token 登录
+3. 左侧「文章」里新建 / 编辑文章，右侧实时预览，保存即提交到仓库
+4. GitHub Actions 自动重新构建并发布；部署完成（约 30–60 秒）后刷新首页即可看到（GitHub Pages 有 10 分钟缓存，必要时 Ctrl+F5 硬刷新）
 
-上传的图片存放在 `source/images/`，正文中引用路径为 `/images/文件名`。
+字段配置在 `source/admin/config.yml`：标题、日期、摘要、标签、分类、封面图、正文。上传的图片存放在 `source/images/`，正文中引用路径为 `/images/文件名`。
+
+> 根目录的 `.pages.yml` 是早期 Pages CMS 的配置，仍可继续使用（免费版只能编辑、预览收费），不再需要可直接删除。
 
 ### 方式二：直接写 Markdown
 
@@ -51,7 +53,7 @@ description: 文章摘要
 | 文章 | `source/_posts/` |
 | 图片 | `source/images/` |
 | 首页横幅（logo、背景、标题排版） | `source/css/custom.css` |
-| 可视化编辑器字段 | `.pages.yml` |
+| 可视化编辑器配置 | `source/admin/config.yml`（Sveltia CMS） |
 
 > 如果仓库名不是 `<用户名>.github.io`（即站点部署在 `https://<用户名>.github.io/<仓库名>/`），需要把 `_config.yml` 里的 `root` 改成 `/<仓库名>/`。
 
@@ -66,12 +68,12 @@ description: 文章摘要
 ```
 .
 ├── .github/workflows/deploy.yml   # GitHub Actions 自动部署
-├── .pages.yml                     # Pages CMS 可视化编辑器配置
 ├── _config.yml                    # Hexo 站点配置
 ├── _config.butterfly.yml          # Butterfly 主题配置
 ├── pnpm-workspace.yaml            # pnpm 构建脚本白名单
 ├── source/
 │   ├── _posts/                    # 文章（Markdown）
+│   ├── admin/                     # Sveltia CMS 可视化编辑器（/admin/）
 │   ├── images/                    # 图片资源（头像、logo）
 │   ├── css/custom.css             # 首页横幅自定义样式
 │   ├── about/                     # 关于页

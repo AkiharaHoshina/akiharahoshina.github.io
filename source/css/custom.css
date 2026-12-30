@@ -33,7 +33,7 @@
   content: "";
   display: block;
   height: clamp(66px, 12.75vh, 126px);
-  aspect-ratio: 971 / 393;
+  aspect-ratio: 975 / 369;
   margin-bottom: 10px;
   background: url("/images/jiangnan-logo.png") center / contain no-repeat;
 }

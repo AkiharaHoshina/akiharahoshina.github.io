@@ -155,7 +155,7 @@ html[data-theme='dark'] #page-header.full_page #nav #toggle-menu:hover {
   color: #c0d1ff;
 }
 
-/* 暗色下 logo 颜色反转（黑字变白字） */
+/* 暗色下切换到专用 logo：仅文字与黑色竖笔变白，红/蓝图标颜色保持原样 */
 html[data-theme='dark'] #page-header.full_page #site-info::before {
-  filter: invert(1);
+  background-image: url("/images/jiangnan-logo-dark.png");
 }

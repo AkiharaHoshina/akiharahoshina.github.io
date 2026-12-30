@@ -93,7 +93,7 @@
 /* ============================================================
    主题色 #c0d1ff 偏浅：用作底色时前景改为深色，保证可读性
    ============================================================ */
-:root {
+html[data-theme='light'] {
   --btn-color: #24335c;
 }
 
@@ -105,4 +105,57 @@
 
 #footer a:hover {
   color: #5b73d6;
+}
+
+/* ============================================================
+   暗色模式：横幅自适应为暗色，保留柔光 blur 效果，
+   文字反白、logo 颜色反转
+   ============================================================ */
+html[data-theme='dark'] #page-header.full_page {
+  background-color: #0f1219 !important;
+  background-image: none !important;
+  overflow: hidden;
+}
+
+/* 用经过高斯模糊的柔光斑块复现浅色横幅的渐变质感 */
+html[data-theme='dark'] #page-header.full_page::before {
+  display: block !important;
+  content: "";
+  position: absolute;
+  top: -45%;
+  left: -10%;
+  width: 120%;
+  height: 190%;
+  background:
+    radial-gradient(closest-side, rgba(192, 209, 255, 0.40), transparent 70%) 12% 38% / 46% 66% no-repeat,
+    radial-gradient(closest-side, rgba(126, 148, 255, 0.30), transparent 70%) 58% 12% / 42% 58% no-repeat,
+    radial-gradient(closest-side, rgba(179, 0, 0, 0.34), transparent 70%) 88% 78% / 42% 62% no-repeat;
+  filter: blur(42px);
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+html[data-theme='dark'] #page-header.full_page #site-title,
+html[data-theme='dark'] #page-header.full_page #site-subtitle {
+  color: #f4f6fb;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme='dark'] #page-header.full_page #nav a,
+html[data-theme='dark'] #page-header.full_page #nav span.site-page,
+html[data-theme='dark'] #page-header.full_page #nav .site-name,
+html[data-theme='dark'] #page-header.full_page #nav #blog-info,
+html[data-theme='dark'] #page-header.full_page #nav #toggle-menu {
+  color: #f4f6fb;
+}
+
+html[data-theme='dark'] #page-header.full_page #nav a:hover,
+html[data-theme='dark'] #page-header.full_page #nav span.site-page:hover,
+html[data-theme='dark'] #page-header.full_page #nav #toggle-menu:hover {
+  color: #c0d1ff;
+}
+
+/* 暗色下 logo 颜色反转（黑字变白字） */
+html[data-theme='dark'] #page-header.full_page #site-info::before {
+  filter: invert(1);
 }
